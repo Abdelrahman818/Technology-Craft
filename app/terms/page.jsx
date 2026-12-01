@@ -76,27 +76,27 @@ export default function Terms() {
         Clear expectations help projects move cleanly. These terms define the operating basics for our services.
       </PageHero>
 
-      <section className="py-20">
-        <div className="container mx-auto px-6 md:px-12">
+      <section className="py-16 md:py-20 bg-[#F5F4F0]">
+        <div className="container mx-auto px-5 md:px-8">
           <ClientMotionDiv
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="max-w-4xl mx-auto rounded-2xl glass-panel p-6 md:p-10"
+            className="max-w-4xl mx-auto rounded-[12px] border border-[#E8E6E0] bg-white p-6 md:p-10"
           >
             <div className="space-y-10">
               {sections.map((section) => (
-                <section key={section.title} className="border-b border-slate-800 last:border-b-0 pb-8 last:pb-0">
-                  <h2 className="text-2xl font-bold text-white mb-4">{section.title}</h2>
+                <section key={section.title} className="border-b border-[#E8E6E0] last:border-b-0 pb-8 last:pb-0">
+                  <h2 className="text-2xl font-bold text-[#202631] mb-4">{section.title}</h2>
                   <div className="space-y-3">
                     {section.body.map((paragraph) => (
-                      <p key={paragraph} className="text-slate-400 leading-relaxed">
+                      <p key={paragraph} className="text-[#697386] leading-7">
                         {paragraph}
                       </p>
                     ))}
                   </div>
                   {section.title === "10. Contact" && (
-                    <a href="/contact" className="inline-flex mt-4 text-blue-400 hover:text-blue-300 font-medium underline underline-offset-4">
+                    <a href="/contact" className="inline-flex mt-4 text-[#C47B48] hover:text-[#A9663A] font-medium underline underline-offset-4">
                       Open the contact page
                     </a>
                   )}

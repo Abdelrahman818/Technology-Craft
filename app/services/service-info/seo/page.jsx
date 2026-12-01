@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { PageHero, PageShell, PrimaryLink, SectionIntro } from "../../../../components/InnerPage";
 import { ClientMotionDiv } from "../../../../components/ClientMotion";
-export { itMetadata as metadata } from "../../../../lib/pageMetadata";
+export { seoMetadata as metadata } from "../../../../lib/pageMetadata";
 
 const intro = [
   {

@@ -109,22 +109,22 @@ export default function ContactForm() {
     }
   }
 
-  const inputClass = (field) =>
-    `w-full px-4 py-3 rounded-xl border bg-slate-950/70 text-slate-100 text-sm placeholder-slate-500 outline-none transition-all focus:ring-2 focus:ring-blue-500/40 focus:border-blue-400 ${
+  const inputClass = (field, multiline = false) =>
+    `w-full ${multiline ? "min-h-[220px] h-auto resize-y py-3" : "h-12"} px-4 rounded-[7px] border bg-white text-[#202631] text-sm placeholder-[#697386] outline-none transition-all focus:ring-2 focus:ring-[#C47B48]/20 focus:border-[#C47B48] ${
       errors[field] && touched[field]
-        ? "border-rose-400 focus:ring-rose-400/30"
-        : "border-slate-800 hover:border-slate-700"
+        ? "border-red-500 focus:ring-red-500/20"
+        : "border-[#E8E6E0] hover:border-[#CFCBC1]"
   }`;
 
   return (
-    <section className="py-24">
-      <div className="container mx-auto px-6 md:px-12">
+    <section className="py-16 md:py-24 bg-[#F5F4F0]">
+      <div className="container mx-auto px-5 md:px-8">
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
           <motion.div {...fadeUp} className="lg:col-span-2">
             <div className="max-w-lg">
-              <div className="text-blue-400 font-semibold text-sm uppercase tracking-widest mb-3">Get In Touch</div>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">Start with the shortest useful version.</h2>
-              <p className="text-slate-400 text-lg leading-relaxed">
+              <div className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#C47B48]">Get in touch</div>
+              <h2 className="mb-6 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-0.035em] text-[#202631]">Start with the shortest useful version.</h2>
+              <p className="text-[17px] leading-8 text-[#697386]">
                 Tell us your goal, timeline, and what already exists. We can help clarify the rest.
               </p>
             </div>
@@ -134,34 +134,34 @@ export default function ContactForm() {
                 const Icon = item.icon;
                 if (item.type === "link") {
                   return (
-                    <Link key={item.label} href={item.link} target="_blank" rel="noreferrer" className="flex items-start gap-4 rounded-2xl bg-slate-900/50 border border-slate-800 p-5 cursor-pointer hover:border-blue-500/50 transition-colors">
-                      <div className="w-10 h-10 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center shrink-0">
+                    <Link key={item.label} href={item.link} target="_blank" rel="noreferrer" className="flex items-start gap-4 rounded-[12px] bg-white border border-[#E8E6E0] p-5 cursor-pointer hover:border-[#C47B48]/50 transition-colors">
+                      <div className="w-10 h-10 rounded-[8px] bg-[#F1DED0] text-[#C47B48] flex items-center justify-center shrink-0">
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <div className="text-xs text-slate-500 font-semibold uppercase tracking-widest">{item.label}</div>
-                        <div className="text-slate-200 font-medium text-sm mt-1">{item.value}</div>
+                        <div className="text-xs text-[#697386] font-semibold uppercase tracking-widest">{item.label}</div>
+                        <div className="text-[#202631] font-medium text-sm mt-1">{item.value}</div>
                       </div>
                     </Link>
                   );
                 }
                 return (
-                  <div key={item.label} className="flex items-start gap-4 rounded-2xl bg-slate-900/50 border border-slate-800 p-5">
-                    <div className="w-10 h-10 rounded-lg bg-slate-800 text-blue-400 flex items-center justify-center shrink-0">
+                  <div key={item.label} className="flex items-start gap-4 rounded-[12px] bg-white border border-[#E8E6E0] p-5">
+                    <div className="w-10 h-10 rounded-[8px] bg-[#F1DED0] text-[#C47B48] flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500 font-semibold uppercase tracking-widest">{item.label}</div>
-                      <div className="text-slate-200 font-medium text-sm mt-1">{item.value}</div>
+                      <div className="text-xs text-[#697386] font-semibold uppercase tracking-widest">{item.label}</div>
+                      <div className="text-[#202631] font-medium text-sm mt-1">{item.value}</div>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <div className="mt-6 rounded-2xl glass-panel p-6">
-              <div className="text-sm font-semibold text-blue-400 mb-2">Response time</div>
-              <p className="text-sm text-slate-400 leading-relaxed">
+            <div className="mt-6 rounded-[12px] border border-[#E8E6E0] bg-white p-6">
+              <div className="text-sm font-semibold text-[#C47B48] mb-2">Response time</div>
+              <p className="text-sm text-[#697386] leading-relaxed">
                 We typically respond within one business day. For urgent IT support, include urgent in your message.
               </p>
             </div>
@@ -180,13 +180,13 @@ export default function ContactForm() {
                   key="success"
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="min-h-130 rounded-2xl glass-panel p-8 md:p-12 flex flex-col items-center justify-center text-center"
+                  className="min-h-130 rounded-[12px] border border-[#E8E6E0] bg-white p-8 md:p-12 flex flex-col items-center justify-center text-center"
                 >
-                  <div className="w-16 h-16 rounded-full bg-blue-500/15 text-blue-400 flex items-center justify-center mb-6">
+                  <div className="w-16 h-16 rounded-full bg-[#F1DED0] text-[#C47B48] flex items-center justify-center mb-6">
                     <CheckCircle className="w-8 h-8" />
                   </div>
-                  <h3 className="text-3xl font-bold text-white">Message sent.</h3>
-                  <p className="mt-4 text-slate-400 max-w-sm">
+                  <h3 className="text-3xl font-bold text-[#202631]">Message sent.</h3>
+                  <p className="mt-4 text-[#697386] max-w-sm">
                     Thank you for reaching out. We will be in touch within 24 hours.
                   </p>
                   <button
@@ -196,7 +196,7 @@ export default function ContactForm() {
                       setTouched({});
                       setErrors({});
                     }}
-                    className="mt-8 text-blue-400 hover:text-blue-300 font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
+                    className="mt-8 text-[#C47B48] hover:text-[#A9663A] font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
                   >
                     Send another message <ArrowRight size={14} />
                   </button>
@@ -205,12 +205,12 @@ export default function ContactForm() {
                 <motion.form
                   key="form"
                   onSubmit={handleSubmit}
-                  className="space-y-5 rounded-2xl glass-panel p-6 md:p-8"
+                  className="space-y-5 rounded-[12px] border border-[#E8E6E0] bg-white p-6 md:p-8"
                   noValidate
                 >
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Full Name</label>
+                      <label className="block text-sm font-semibold text-[#202631] mb-2">Full Name</label>
                       <input
                         type="text"
                         name="name"
@@ -223,7 +223,7 @@ export default function ContactForm() {
                       {errors.name && touched.name && <p className="mt-2 text-xs text-rose-400">{errors.name}</p>}
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Email Address</label>
+                      <label className="block text-sm font-semibold text-[#202631] mb-2">Email Address</label>
                       <input
                         type="email"
                         name="email"
@@ -239,7 +239,7 @@ export default function ContactForm() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Phone</label>
+                      <label className="block text-sm font-semibold text-[#202631] mb-2">Phone</label>
                       <input
                         type="tel"
                         name="phone"
@@ -251,7 +251,7 @@ export default function ContactForm() {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-slate-300 mb-2">Service Needed</label>
+                      <label className="block text-sm font-semibold text-[#202631] mb-2">Service Needed</label>
                       <select
                         name="service"
                         value={values.service}
@@ -269,15 +269,15 @@ export default function ContactForm() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-300 mb-2">Tell us about your project</label>
+                    <label className="block text-sm font-semibold text-[#202631] mb-2">Tell us about your project</label>
                     <textarea
                       name="message"
-                      rows={6}
+                      rows={8}
                       placeholder="Describe your goals, constraints, timeline, and what success should look like."
                       value={values.message}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      className={`${inputClass("message")} resize-none`}
+                      className={inputClass("message", true)}
                     />
                     {errors.message && touched.message && <p className="mt-2 text-xs text-rose-400">{errors.message}</p>}
                   </div>
@@ -286,7 +286,7 @@ export default function ContactForm() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full h-14 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white font-semibold transition-all shadow-[0_0_30px_rgba(59,130,246,0.35)] cursor-pointer text-base flex items-center justify-center gap-2"
+                    className="w-full h-[50px] rounded-[7px] bg-[#C47B48] hover:bg-[#A9663A] disabled:opacity-60 text-white font-semibold transition-all cursor-pointer text-sm flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       <span className="flex items-center gap-2">

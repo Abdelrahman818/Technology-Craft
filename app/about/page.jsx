@@ -51,14 +51,14 @@ export default function About() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <ClientMotionDiv {...fadeUp}>
               <SectionIntro eyebrow="Our Story" title="Built by practitioners who care about the work.">
-                We started as developers, designers, and operators who kept seeing teams pay for digital products that looked fine on day one but became hard to grow. We built Technology Craft to be the opposite: clear, durable, and exacting.
+                Technology Craft is a multidisciplinary technology partner for businesses that need software, infrastructure, digital growth, and design to work together.
               </SectionIntro>
-              <div className="space-y-5 text-slate-400 leading-relaxed">
+              <div className="space-y-5 text-[#697386] leading-7">
                 <p>
-                  Today we cover web design, web development, marketing, graphic design, and IT infrastructure. The thread through all of it is simple: ship useful systems with real polish.
+                  We help companies clarify technical needs, implement practical solutions, and maintain the systems they rely on. Our work spans web and mobile products, business systems, IT infrastructure, marketing, and creative services.
                 </p>
                 <p>
-                  Our clients range from young startups to established teams that need a dependable partner for the next phase of growth.
+                  We serve small and medium-sized businesses, startups, growing companies, and established organizations that need a dependable technical partner.
                 </p>
               </div>
             </ClientMotionDiv>
@@ -70,36 +70,31 @@ export default function About() {
               // transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="rounded-2xl glass-panel p-6 md:p-8 overflow-hidden">
-                <div className="flex items-center gap-2 pb-5 border-b border-slate-800">
-                  <span className="w-3 h-3 rounded-full bg-red-500" />
-                  <span className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <span className="w-3 h-3 rounded-full bg-green-500" />
-                  <span className="ml-3 text-xs font-mono text-slate-500">studio-principles.json</span>
+              <div className="rounded-[12px] border border-[#E8E6E0] bg-white p-6 md:p-8 overflow-hidden">
+                <div className="flex items-center justify-between pb-5 border-b border-[#E8E6E0]">
+                  <span className="text-xs font-mono text-[#697386]">studio-principles.json</span>
+                  <span className="text-xs font-mono text-[#C47B48]">TC / 01</span>
                 </div>
                 <div className="pt-6 space-y-4">
                   {proof.map((item, index) => (
                     <div key={item} className="flex items-start gap-4">
-                      <div className="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-[8px] bg-[#F1DED0] text-[#C47B48] flex items-center justify-center shrink-0">
                         <CheckCircle2 className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm text-slate-500 font-mono">0{index + 1}</div>
-                        <p className="text-slate-200 font-medium">{item}</p>
+                        <div className="text-sm text-[#697386] font-mono">0{index + 1}</div>
+                        <p className="text-[#202631] font-medium">{item}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-blue-600/30 rounded-full blur-[40px]" />
-              <div className="absolute -left-8 -top-8 w-32 h-32 bg-cyan-500/20 rounded-full blur-[40px]" />
             </ClientMotionDiv>
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-slate-900/70 border-y border-slate-800 relative">
-        <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-blue-900/20 to-transparent opacity-50" />
+      <section className="py-20 md:py-24 bg-white border-y border-[#E8E6E0] relative">
         <div className="container mx-auto px-6 md:px-12 relative z-10">
           <SectionIntro eyebrow="Our Mission" title="Make exceptional digital work accessible to ambitious businesses." centered>
             We bring senior-level thinking and careful execution to teams of every size, because a precise digital presence should be a practical advantage.
@@ -120,15 +115,14 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="group relative p-7 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all duration-500 overflow-hidden"
+                  className="group relative p-7 rounded-[12px] bg-white border border-[#E8E6E0] hover:border-[#C47B48]/50 transition-all duration-200 overflow-hidden"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 to-cyan-500/0 group-hover:from-blue-600/10 group-hover:to-cyan-500/5 transition-all duration-500" />
                   <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <div className="w-12 h-12 rounded-[8px] bg-[#F1DED0] flex items-center justify-center text-[#C47B48] mb-6">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-xl font-bold text-white mb-3">{value.title}</h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">{value.desc}</p>
+                    <h3 className="text-xl font-bold text-[#202631] mb-3">{value.title}</h3>
+                    <p className="text-sm text-[#697386] leading-relaxed">{value.desc}</p>
                   </div>
                 </ClientMotionDiv>
               );
@@ -137,16 +131,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-28 relative overflow-hidden border-y" style={{ backgroundColor: "var(--background-alt)", borderColor: "var(--border)" }}>
-        <div className="absolute inset-0" style={{ backgroundColor: "color-mix(in srgb, var(--surface) 34%, transparent)" }} />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[760px] rounded-full pointer-events-none"
-          style={{ backgroundColor: "color-mix(in srgb, var(--accent-cyan) 5%, transparent)", filter: "blur(100px)" }}
-        />
-        <div className="container mx-auto px-6 md:px-12 relative z-10 text-center">
+      <section className="py-16 md:py-20 bg-[#C47B48]">
+        <div className="container mx-auto px-5 md:px-8 relative z-10 text-center">
           <div className="max-w-3xl mx-auto reveal">
-            <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 text-white">Want to work with us?</h2>
-            <p className="text-xl text-slate-400 mb-10">Tell us what you are building. We will help shape the cleanest path forward.</p>
+            <h2 className="mb-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-0.035em] text-white">Want to work with us?</h2>
+            <p className="mb-8 text-lg leading-8 text-white/85">Tell us what you are building. We will help shape the practical next step.</p>
             <PrimaryLink href="/contact" icon={ArrowRight}>Start a Project</PrimaryLink>
           </div>
         </div>

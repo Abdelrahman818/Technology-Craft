@@ -3,7 +3,7 @@ import Footer from "./Footer";
 
 export function PageShell({ children, withFooter = true }) {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-50 font-sans overflow-hidden selection:bg-blue-500/30">
+    <main className="min-h-screen overflow-hidden">
       <NavBar />
       {children}
       {withFooter && <Footer />}
@@ -23,19 +23,18 @@ export function AmbientGlow() {
 
 export function PageHero({ eyebrow, title, children, icon: Icon, meta }) {
   return (
-    <section className="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden">
-      <AmbientGlow />
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
+    <section className="relative pt-32 pb-16 md:pt-44 md:pb-20 overflow-hidden bg-[#F5F4F0]">
+      <div className="container mx-auto px-5 md:px-8 relative z-10">
         <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-blue-400 text-sm font-medium mb-8 reveal">
-            {Icon ? <Icon className="w-4 h-4" /> : <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />}
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#C47B48] mb-6 reveal">
+            {Icon && <Icon className="w-4 h-4" />}
             {eyebrow}
           </div>
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.08] mb-8 text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 reveal delay-100">
+          <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-[1.04] tracking-[-0.045em] text-[#202631] reveal delay-100">
             {title}
           </h1>
           {children && (
-            <p className="text-lg md:text-xl text-slate-400 max-w-2xl leading-relaxed reveal delay-200">
+            <p className="mt-7 text-lg md:text-xl text-[#697386] max-w-2xl leading-relaxed reveal delay-200">
               {children}
             </p>
           )}
@@ -49,9 +48,9 @@ export function PageHero({ eyebrow, title, children, icon: Icon, meta }) {
 export function SectionIntro({ eyebrow, title, children, centered = false }) {
   return (
     <div className={`${centered ? "text-center mx-auto" : ""} max-w-3xl mb-12 md:mb-16 reveal`}>
-      <div className="text-blue-400 font-semibold text-sm uppercase tracking-widest mb-3">{eyebrow}</div>
-      <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">{title}</h2>
-      {children && <p className="mt-5 text-slate-400 text-lg leading-relaxed">{children}</p>}
+      <div className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#C47B48]">{eyebrow}</div>
+      <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-0.035em] text-[#202631]">{title}</h2>
+      {children && <p className="mt-5 text-[17px] text-[#697386] leading-8">{children}</p>}
     </div>
   );
 }
@@ -60,7 +59,7 @@ export function PrimaryLink({ href, children, icon: Icon }) {
   return (
     <a
       href={href}
-      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-medium transition-all shadow-[0_0_30px_rgba(59,130,246,0.35)] hover:shadow-[0_0_35px_rgba(59,130,246,0.5)]"
+      className="inline-flex h-[50px] items-center justify-center gap-2 rounded-[7px] bg-[#C47B48] px-6 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#A9663A]"
     >
       {children}
       {Icon && <Icon className="w-5 h-5" />}

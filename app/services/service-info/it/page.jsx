@@ -23,21 +23,37 @@ const itServices = [
 ];
 const solutions = [
   {
+    id: "networking",
     title: "Network Infrastructure",
     detail:
       "Design, configure, and maintain secure wired and wireless networks that provide reliable connectivity and high performance.",
   },
   {
+    id: "cctv",
+    title: "CCTV & Surveillance",
+    detail:
+      "Plan and install camera systems to help businesses monitor key areas and support day-to-day site security.",
+  },
+  {
+    id: "servers",
     title: "Server Deployment",
     detail:
       "Install and manage physical and virtual servers for file sharing, applications, backups, and business-critical services.",
   },
   {
+    id: "access-control",
+    title: "Access Control Systems",
+    detail:
+      "Implement access control solutions that help manage entry to business premises and restricted areas.",
+  },
+  {
+    id: "cloud",
     title: "Cloud Integration",
     detail:
       "Connect your business with secure cloud platforms for collaboration, storage, hosting, and remote accessibility.",
   },
   {
+    id: "security",
     title: "IT Security",
     detail:
       "Protect your business with firewalls, endpoint security, access control, backup solutions, and proactive monitoring.",
@@ -90,7 +106,7 @@ export default function ITPage() {
       </PageHero>
 
       {/* INTRO */}
-      <section className="py-24">
+      <section id="operational-it" className="py-24 scroll-mt-28">
         <div className="container mx-auto px-6 md:px-12">
           <SectionIntro eyebrow="Operational IT" title="Systems that are easy to manage and secure.">
             We support the technology behind your day-to-day business so your people can focus on customer work, not infrastructure problems.
@@ -115,7 +131,7 @@ export default function ITPage() {
       </section>
 
       {/* SOLUTIONS */}
-      <section className="py-24">
+      <section id="business-it-solutions" className="py-24 scroll-mt-28">
         <div className="container mx-auto px-6 md:px-12">
           <SectionIntro
             eyebrow="Business IT Solutions"
@@ -131,11 +147,12 @@ export default function ITPage() {
             {solutions.map((item) => (
               <ClientMotionDiv
                 key={item.title}
+                id={item.id}
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45 }}
-                className="rounded-3xl border border-slate-800 bg-slate-950/70 p-8"
+                className="scroll-mt-28 rounded-3xl border border-slate-800 bg-slate-950/70 p-8"
               >
                 <h3 className="text-xl font-bold text-white mb-3">
                   {item.title}

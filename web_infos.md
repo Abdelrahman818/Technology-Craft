@@ -1,4 +1,4 @@
-# Technology Craft website
+<!-- # Technology Craft website
 
 ## Pages
 Home /
@@ -124,4 +124,4 @@ MongoDB, MySQL
 
 ### Mrketing
 
-### Designing
+### Designing -->

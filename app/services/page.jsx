@@ -64,7 +64,7 @@ const services = [
   {
     icon: PenTool,
     title: "Graphic Designing",
-    href: "/services/service-info/designs",
+    href: "/services/service-info/graphic-designs",
     tagline: "Visual systems that make the brand easier to remember.",
     description:
       "From identity to social assets, we create visuals that keep your brand consistent across every touchpoint.",
@@ -102,20 +102,19 @@ export default function Services() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-                  className="group relative p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/50 transition-all duration-500 overflow-hidden"
+                  className="group relative p-8 rounded-[12px] bg-white border border-[#E8E6E0] hover:border-[#C47B48]/50 hover:-translate-y-1 transition-all duration-200 overflow-hidden"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-600/0 to-cyan-500/0 group-hover:from-blue-600/10 group-hover:to-cyan-500/5 transition-all duration-500" />
                   <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 group-hover:text-blue-300 transition-all duration-500">
+                    <div className="w-12 h-12 rounded-[8px] bg-[#F1DED0] flex items-center justify-center text-[#C47B48] mb-6">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h2 className="text-xl font-bold text-white mb-2">{service.title}</h2>
-                    <p className="text-blue-300 text-sm font-medium mb-4">{service.tagline}</p>
-                    <p className="text-slate-400 text-sm leading-relaxed mb-6">{service.description}</p>
+                    <h2 className="text-xl font-bold text-[#202631] mb-2">{service.title}</h2>
+                    <p className="text-[#C47B48] text-sm font-medium mb-4">{service.tagline}</p>
+                    <p className="text-[#697386] text-sm leading-relaxed mb-6">{service.description}</p>
                     <ul className="space-y-3">
                       {service.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-3 text-sm text-slate-300">
-                          <ArrowRight className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                        <li key={feature} className="flex items-start gap-3 text-sm text-[#697386]">
+                          <ArrowRight className="w-4 h-4 text-[#C47B48] mt-0.5 shrink-0" />
                           {feature}
                         </li>
                       ))}
@@ -123,14 +122,13 @@ export default function Services() {
                     <div className="mt-8">
                       <Link
                         href={service.href}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300 transition"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#202631] hover:text-[#C47B48] transition-colors"
                       >
                         Learn more
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </div>
                   </div>
-                  <div className="absolute bottom-0 left-0 h-1 w-0 bg-blue-500 group-hover:w-full transition-all duration-500" />
                 </ClientMotionDiv>
               );
             })}

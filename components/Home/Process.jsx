@@ -1,29 +1,34 @@
+import { ClientMotionDiv } from "../ClientMotion";
+
 export default function Process() {
   return (
-    <section className="py-24 md:py-32">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-24 reveal">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">Our Process</h2>
-          <p className="text-slate-400 text-lg">Predictable delivery. Transparent communication. Absolute precision.</p>
+    <section className="py-20 md:py-28 bg-[#F5F4F0]">
+      <div className="container mx-auto px-5 md:px-8">
+        <div className="mb-12 max-w-[760px] reveal">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#C47B48]">Our process</p>
+          <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.12] tracking-[-0.035em] text-[#202631]">A clear path from need to working solution.</h2>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-8 relative">
-          {/* Connecting line for desktop */}
-          <div className="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-slate-800 -translate-y-1/2 z-0" />
-          
-          {[
-            { step: "01", title: "Discovery", desc: "Deep dive into your architecture, goals, and constraints." },
-            { step: "02", title: "Strategy", desc: "Technical spec, UX wireframes, and precise timelines." },
-            { step: "03", title: "Execution", desc: "Agile sprints with weekly functional deliverables." },
-            { step: "04", title: "Deployment", desc: "Rigorous testing, optimization, and seamless launch." }
-          ].map((item, i) => (
-            <div key={i} className="relative z-10 flex flex-col items-center text-center reveal" style={{ animationDelay: `${i * 150}ms` }}>
-              <div className="w-16 h-16 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xl font-bold text-blue-400 mb-6 shadow-[0_0_15px_rgba(15,23,42,1)]">
-                {item.step}
-              </div>
-              <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-            </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px overflow-hidden rounded-[12px] border border-[#E8E6E0] bg-[#E8E6E0]">
+          {[ 
+            ["01", "Discover", "Understand the business and its needs."],
+            ["02", "Plan", "Define the right solution and scope."],
+            ["03", "Build", "Develop and implement the solution."],
+            ["04", "Deliver", "Test, launch, and hand over."],
+            ["05", "Support", "Provide continued help and improvements."],
+          ].map(([step, title, desc]) => (
+            <ClientMotionDiv
+              key={step}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: Number(step - 1) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              className="min-h-[230px] bg-white p-6 md:p-7"
+            >
+              <div className="font-mono text-xs font-semibold text-[#C47B48]">{step}</div>
+              <h3 className="mt-10 text-xl font-bold text-[#202631]">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-[#697386]">{desc}</p>
+            </ClientMotionDiv>
           ))}
         </div>
       </div>
